@@ -12,13 +12,28 @@
   let animationFrame;
   let width = 0;
   let height = 0;
+  let colors = [];
+  let linkColor = '96, 165, 250';
+  let linkOpacity = 0.075;
 
-  const colors = [
-    '96, 165, 250',
-    '59, 130, 246',
-    '34, 197, 94',
-    '139, 92, 246'
-  ];
+  function readParticleTheme() {
+    const styles = getComputedStyle(document.documentElement);
+    const rawColors = styles.getPropertyValue('--particle-colors').trim();
+    const rawLinkColor = styles.getPropertyValue('--particle-link-color').trim();
+    const rawLinkOpacity = Number.parseFloat(styles.getPropertyValue('--particle-link-opacity'));
+
+    colors = rawColors
+      .split('|')
+      .map((color) => color.trim())
+      .filter(Boolean);
+
+    if (!colors.length) {
+      colors = ['96, 165, 250', '59, 130, 246', '34, 197, 94'];
+    }
+
+    linkColor = rawLinkColor || colors[0];
+    linkOpacity = Number.isFinite(rawLinkOpacity) ? rawLinkOpacity : 0.075;
+  }
 
   function particleCount() {
     return Math.min(90, Math.max(38, Math.floor((width * height) / 22000)));
@@ -36,6 +51,14 @@
       alpha: Math.random() * 0.28 + 0.16,
       color: colors[Math.floor(Math.random() * colors.length)]
     };
+  }
+
+  function retintParticles() {
+    readParticleTheme();
+    particles.forEach((particle) => {
+      particle.color = colors[Math.floor(Math.random() * colors.length)];
+      particle.alpha = Math.random() * 0.24 + 0.14;
+    });
   }
 
   function resize() {
@@ -108,7 +131,7 @@
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 130) {
-          ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - distance / 130) * 0.075})`;
+          ctx.strokeStyle = `rgba(${linkColor}, ${(1 - distance / 130) * linkOpacity})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -136,7 +159,9 @@
     pointer.x = null;
     pointer.y = null;
   });
+  window.addEventListener('promptgod:themechange', retintParticles);
 
+  readParticleTheme();
   resize();
   animate();
 

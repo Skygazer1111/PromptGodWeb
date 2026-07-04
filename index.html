@@ -10,6 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="assets/PromptGodicon.png" />
+  <script>
+    (() => {
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('promptgod-theme') === 'light' ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -31,6 +40,12 @@
         <li><a href="#sites">Supported Sites</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="terms.html">Terms</a></li>
+        <li>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+            <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__thumb"></span></span>
+            <span class="theme-toggle__text">Dark</span>
+          </button>
+        </li>
         <li><a href="https://portfolio-priyan.vercel.app/" target="_blank" class="nav__built-by">Built By Priyan</a></li>
         <li>
           <a href="https://github.com/Skygazer1111/PromptGod" target="_blank" class="nav__cta">
@@ -338,18 +353,8 @@
     </div>
   </footer>
 
+  <script src="site.js"></script>
   <script src="particles.js"></script>
-  <script>
-    document.getElementById('hamburger').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('active');
-    });
-
-    document.querySelectorAll('.nav__links a').forEach(link => {
-      link.addEventListener('click', () => {
-        document.getElementById('navLinks').classList.remove('active');
-      });
-    });
-  </script>
 
 </body>
 </html>
