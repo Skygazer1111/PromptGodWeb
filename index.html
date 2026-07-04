@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptGod — AI Prompt Sanitizer</title>
+  <meta name="description" content="A Chrome Extension that automatically masks API keys, passwords, and secrets when you paste text into AI chatbots. All processing happens locally." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/PromptGodicon.png" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--blue"></div>
+  <div class="bg-glow bg-glow--green"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="assets/PromptGodicon.png" alt="PromptGod icon" class="brand-icon" />
+        PromptGod
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#sites">Supported Sites</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li>
+          <a href="https://github.com/Skygazer1111/PromptGod" target="_blank" class="nav__cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__badge">100% Local Processing</div>
+      <h1 class="hero__title">
+        Stop Leaking Secrets<br />to <span class="gradient">AI Chatbots</span>
+      </h1>
+      <p class="hero__subtitle">
+        PromptGod automatically masks API keys, passwords, and tokens when you paste into ChatGPT, Gemini, Copilot, and more — before they ever leave your browser.
+      </p>
+      <div class="hero__actions">
+        <a href="https://github.com/Skygazer1111/PromptGod" target="_blank" class="btn btn--primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Get on GitHub
+        </a>
+        <a href="#features" class="btn btn--outline">See Features</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <div class="hero__stat-value">50+</div>
+          <div class="hero__stat-label">Built-in Rules</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value">11</div>
+          <div class="hero__stat-label">Supported Sites</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value">116</div>
+          <div class="hero__stat-label">Automated Tests</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value">0</div>
+          <div class="hero__stat-label">Data Sent</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo">
+    <div class="demo__window">
+      <div class="demo__titlebar">
+        <div class="demo__dot demo__dot--red"></div>
+        <div class="demo__dot demo__dot--yellow"></div>
+        <div class="demo__dot demo__dot--green"></div>
+        <div class="demo__titlebar-text">.env — pasted into ChatGPT</div>
+      </div>
+      <div class="demo__body" id="demoBody">
+        <div class="demo__line">
+          <span class="demo__line-num">1</span>
+          <span><span class="demo__key">OPENAI_API_KEY</span>=<span class="demo__masked" id="demoLine1">sk-proj-7kQ***************</span></span>
+        </div>
+        <div class="demo__line">
+          <span class="demo__line-num">2</span>
+          <span><span class="demo__key">AWS_SECRET_ACCESS_KEY</span>=<span class="demo__masked">wJalr***************</span></span>
+        </div>
+        <div class="demo__line">
+          <span class="demo__line-num">3</span>
+          <span><span class="demo__key">STRIPE_SECRET_KEY</span>=<span class="demo__masked">sk_li***************</span></span>
+        </div>
+        <div class="demo__line">
+          <span class="demo__line-num">4</span>
+          <span><span class="demo__key">DATABASE_URL</span>=<span class="demo__val">postgres://admin:<span class="demo__masked">s3cr***</span>@db.host.io:5432/prod</span></span>
+        </div>
+        <div class="demo__line">
+          <span class="demo__line-num">5</span>
+          <span><span class="demo__key">GITHUB_TOKEN</span>=<span class="demo__masked">ghp_Xe***************</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--center" id="features">
+    <div class="section__label">Features</div>
+    <h2 class="section__title">Everything Happens in Your Browser</h2>
+    <p class="section__desc">No servers, no tracking, no external calls. PromptGod intercepts secrets before they leave your machine.</p>
+
+    <div class="features__grid">
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--green">⚡</div>
+        <h3 class="feature-card__title">Auto-Mask on Paste</h3>
+        <p class="feature-card__desc">Intercepts paste events in chat inputs and masks secrets before they reach the AI. No manual steps needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--blue">🔍</div>
+        <h3 class="feature-card__title">50+ Built-in Rules</h3>
+        <p class="feature-card__desc">Covers AWS, OpenAI, GitHub, Stripe, Slack, JWT, PEM private keys, connection strings, credit cards, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--purple">🧠</div>
+        <h3 class="feature-card__title">Smart Entropy Engine</h3>
+        <p class="feature-card__desc">Detects unknown secrets via Shannon entropy analysis, even without a matching regex pattern.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--amber">🎯</div>
+        <h3 class="feature-card__title">Context-Aware Detection</h3>
+        <p class="feature-card__desc">Lowers entropy thresholds on lines with _SECRET, _KEY, _TOKEN — catches custom-prefixed keys automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--green">🔐</div>
+        <h3 class="feature-card__title">Partial Redaction</h3>
+        <p class="feature-card__desc">Shows the first 1/4 of each secret with stars for the rest, preserving exact string length so JSON/YAML stays intact.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--red">🏗️</div>
+        <h3 class="feature-card__title">Structure-Safe Processing</h3>
+        <p class="feature-card__desc">Line-isolated regex pipeline prevents cross-line bugs. PEM/RSA multiline keys are still handled correctly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--blue">🔑</div>
+        <h3 class="feature-card__title">The Vault</h3>
+        <p class="feature-card__desc">Click the extension icon to review all redacted secrets, saved locally via the background service worker.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--amber">✍️</div>
+        <h3 class="feature-card__title">Manual Sanitize</h3>
+        <p class="feature-card__desc">Floating shield button to scan typed text on demand — for when you type secrets instead of pasting them.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card__icon feature-card__icon--purple">⚙️</div>
+        <h3 class="feature-card__title">Custom Rules</h3>
+        <p class="feature-card__desc">Add your own regex patterns or keywords via the Settings page to catch company-specific secrets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="section__label">Architecture</div>
+    <h2 class="section__title">How the Sanitizer Works</h2>
+    <p class="section__desc">A two-phase pipeline processes your text in milliseconds, all inside the browser.</p>
+
+    <div class="pipeline">
+      <div class="pipeline__step">
+        <div class="pipeline__num">1</div>
+        <div class="pipeline__content">
+          <h3>Multiline Phase</h3>
+          <p>PEM / RSA private key blocks — the only rules allowed to span multiple lines — are detected and masked first.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">2</div>
+        <div class="pipeline__content">
+          <h3>Regex Rules</h3>
+          <p>Known vendor key patterns (OpenAI, AWS, Stripe, etc.), env assignments, DB URIs, Sentry DSNs, and 50+ more patterns are matched per line.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">3</div>
+        <div class="pipeline__content">
+          <h3>Inline Credential Parsing</h3>
+          <p>Passwords inside <code>://user:password@host</code> and <code>proxy_auth=user:pass@host</code> strings are extracted and masked, even with special characters.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">4</div>
+        <div class="pipeline__content">
+          <h3>Entropy Engine</h3>
+          <p>High-entropy unknown strings in config-like context are flagged via Shannon entropy analysis — catches secrets that no regex can match.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">5</div>
+        <div class="pipeline__content">
+          <h3>False-Positive Filter</h3>
+          <p>UUIDs, git commit hashes, transaction IDs, K8s API groups, repo URLs, and other operational content are preserved — no false alarms.</p>
+        </div>
+      </div>
+    </div>
+
+    <table class="detection-table" style="margin: 3rem auto 0;">
+      <thead>
+        <tr>
+          <th>Detection Layer</th>
+          <th>What It Catches</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Regex Rules</td>
+          <td>Known vendor keys, env assignments, DB URIs, Sentry DSNs, etc.</td>
+        </tr>
+        <tr>
+          <td>Inline Credentials</td>
+          <td><code>://user:password@host</code> and <code>proxy_auth=user:pass@host</code></td>
+        </tr>
+        <tr>
+          <td>Custom Prefixes</td>
+          <td>Vendor-specific patterns like <code>cmp_sec_live_...</code></td>
+        </tr>
+        <tr>
+          <td>Entropy Engine</td>
+          <td>High-entropy unknown strings in config-like text</td>
+        </tr>
+        <tr>
+          <td>FP Filter</td>
+          <td>UUIDs, git SHAs, infra domains, JSON keys, repo URLs</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SUPPORTED SITES -->
+  <section class="section section--center" id="sites">
+    <div class="section__label">Compatibility</div>
+    <h2 class="section__title">Works Where You Chat</h2>
+    <p class="section__desc">PromptGod runs on all major AI chat platforms. If you use it, we protect it.</p>
+
+    <div class="sites__grid">
+      <div class="site-chip">💬 ChatGPT</div>
+      <div class="site-chip">✨ Gemini</div>
+      <div class="site-chip">🟣 Claude</div>
+      <div class="site-chip">⚡ Grok</div>
+      <div class="site-chip">🔷 Microsoft Copilot</div>
+      <div class="site-chip">🔍 Bing Chat</div>
+      <div class="site-chip">🌐 Perplexity</div>
+      <div class="site-chip">🐋 DeepSeek</div>
+      <div class="site-chip">🤖 Poe</div>
+      <div class="site-chip">🤗 HuggingFace Chat</div>
+      <div class="site-chip">🌬️ Mistral</div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION -->
+  <section class="section section--center" id="install">
+    <div class="section__label">Get Started</div>
+    <h2 class="section__title">Install in Under a Minute</h2>
+    <p class="section__desc">Zero dependencies. No build step. Just clone and load.</p>
+
+    <div class="pipeline" style="text-align: left;">
+      <div class="pipeline__step">
+        <div class="pipeline__num">1</div>
+        <div class="pipeline__content">
+          <h3>Clone the Repo</h3>
+          <p><code style="background: var(--bg-card); padding: 4px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem;">git clone https://github.com/Skygazer1111/PromptGod.git</code></p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">2</div>
+        <div class="pipeline__content">
+          <h3>Enable Developer Mode</h3>
+          <p>Go to <code>chrome://extensions</code> and toggle on <strong>Developer mode</strong>.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">3</div>
+        <div class="pipeline__content">
+          <h3>Load the Extension</h3>
+          <p>Click <strong>Load unpacked</strong> and select the cloned <code>PromptGod</code> folder.</p>
+        </div>
+      </div>
+      <div class="pipeline__step">
+        <div class="pipeline__num">4</div>
+        <div class="pipeline__content">
+          <h3>Start Chatting Safely</h3>
+          <p>Visit any supported AI site and paste text containing API keys — they'll be masked automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2>Protect Your Secrets Today</h2>
+      <p>Open source, zero dependencies, and completely local. Your keys stay yours.</p>
+      <a href="https://github.com/Skygazer1111/PromptGod" target="_blank" class="btn btn--primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="assets/PromptGodicon.png" alt="PromptGod icon" class="brand-icon" />
+        PromptGod
+      </div>
+      <ul class="footer__links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="https://github.com/Skygazer1111/PromptGod" target="_blank">GitHub</a></li>
+      </ul>
+      <div class="footer__copy">
+        &copy; 2026 PromptGod. All rights reserved. Open-source under the MIT License.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav__links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

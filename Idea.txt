@@ -1,0 +1,206 @@
+# 🛡️ PromptGod
+
+**AI Prompt Sanitizer** — A Chrome Extension that automatically masks API keys, passwords, and secrets when you paste text into AI chatbots.
+
+**Current version:** 1.0.1
+
+## The Problem
+
+Developers paste code, `.env` files, logs, and infrastructure configs into ChatGPT, Gemini, Copilot, etc. — often with secrets still in them. PromptGod catches those secrets and replaces them with partial redaction (`sk_live_51N***************`) before they ever leave your browser.
+
+> All processing happens locally. No data is sent anywhere.
+
+## Features
+
+- **Auto-mask on paste** — Intercepts paste events in chat inputs and masks secrets before they reach the AI
+- **50+ built-in rules** — AWS, OpenAI, GitHub, Stripe, Slack, JWT, PEM private keys, connection strings, credit cards, and more
+- **Smart Entropy Engine** — Detects unknown secrets via Shannon entropy analysis, even without a matching regex
+- **Context-aware detection** — Lowers the entropy threshold on lines with `_SECRET`, `_KEY`, `_TOKEN`, etc.; catches custom-prefixed keys like `cmp_sec_live_...`
+- **Inline credential parsing** — Masks passwords in `user:pass@host` and `proxy_auth=...` strings, including special characters (`@`, `#`, `%`, `!`) inside passwords
+- **Partial redaction** — Shows the first 1/4 of each secret, stars the rest, preserving exact string length so JSON/YAML structure stays intact
+- **Structure-safe processing** — Line-isolated regex pipeline prevents cross-line “chomp” bugs; PEM/RSA multiline keys are still handled correctly
+- **Operational ID preservation** — Does not mask git commit hashes, UUIDs, transaction IDs, K8s API groups (`networking.k8s.io/v1`), or repo URLs
+- **The Vault** — Click the extension icon to review redacted secrets (saved via the background service worker)
+- **Manual Sanitize** — Floating 🛡️ button to scan typed text on demand
+- **Custom Rules** — Add your own regex patterns or keywords via Settings
+- **Performance-tuned** — Fast-path rejection for plain prose; per-line sanitization; deferred vault writes
+
+## Supported Sites
+
+ChatGPT · Gemini · Claude · Grok · Microsoft Copilot · Bing Chat · Perplexity · DeepSeek · Poe · HuggingFace Chat · Mistral
+
+## Installation
+
+1. Clone the repo
+   ```bash
+   git clone https://github.com/Skygazer1111/PromptGod.git
+   ```
+2. Go to `chrome://extensions` → enable **Developer mode**
+3. Click **Load unpacked** → select the `PromptGod` folder
+4. Visit any supported site and paste text containing API keys to try it.
+
+**After updating the extension:** click **Reload** on `chrome://extensions`, then **hard-refresh** any open chat tabs (Ctrl+Shift+R). Content scripts from the previous version stay attached until the tab is refreshed.
+
+## How the Sanitizer Works
+
+PromptGod uses a two-phase pipeline in `sanitizer.js`:
+
+1. **Multiline phase** — PEM / RSA private key blocks (the only rules allowed to span lines)
+2. **Line-isolated phase** — All other regex rules and entropy detection run per line, so structural characters (quotes, braces, newlines) are never consumed across boundaries
+
+Detection layers, in order:
+
+| Layer | What it catches |
+|-------|-----------------|
+| Regex rules | Known vendor keys, env assignments, DB URIs, Sentry DSNs, etc. |
+| Inline credentials | `://user:password@host` and `proxy_auth=user:pass@host` (passwords may contain `@`, `#`, `%`) |
+| Custom prefixes | Vendor-specific patterns like `cmp_sec_live_...` |
+| Entropy engine | High-entropy unknown strings in config-like text |
+| False-positive filter | UUIDs, git SHAs, infra domains, JSON keys, repo URLs |
+
+## Project Structure
+
+```
+PromptGod/
+├── manifest.json       # Extension config (Manifest V3)
+├── sanitizer.js        # Regex + entropy detection engine (v2)
+├── test-runner.js      # CLI test runner (116 tests)
+├── test-sanitizer.html # Browser-based test suite UI
+├── content.js          # Paste interceptor + sanitize button
+├── background.js       # Service worker (vault storage, messaging)
+├── popup/              # The Vault UI
+├── options/            # Custom rules settings page
+└── icons/              # Extension icons
+```
+
+## Testing
+
+The sanitizer ships with **116 automated tests** covering:
+
+- Hardcoded vendor key patterns (OpenAI, AWS, Stripe, etc.)
+- Partial masking and length preservation
+- Custom-named env/JSON/YAML keys
+- Entropy detection and false-positive resistance
+- Operational content (git commits, UUIDs, markdown repo links)
+- Infrastructure preservation (K8s manifests, JSON structure)
+- Heavy nested config (multi-block JSON, proxy strings, custom secrets)
+
+Run the suite:
+
+```bash
+node test-runner.js
+```
+
+For a visual dashboard, open `test-sanitizer.html` in your browser (served locally).
+
+## Tech
+
+Manifest V3 · Vanilla JS · Zero dependencies · No build step
+
+## License
+
+MIT
+
+
+
+
+i have already made this extesnion 
+i need to make a website for this extesnion telling all the details and the privacy and terms of service 
+in this homepage 
+make this homepage with a modern ui and cool design and add a terms and privacy button which should direct to two differnt pages 
+
+
+Privacy Policy for PromptGod
+
+Last updated: July 2026
+
+PromptGod is committed to protecting your privacy.
+
+Information We Process
+
+PromptGod analyzes text that you paste into supported AI chat websites in order to detect and mask sensitive information such as API keys, passwords, access tokens, private keys, and other secrets.
+
+All processing is performed locally within your browser.
+
+Data Collection
+
+PromptGod does not collect, transmit, sell, or share your data.
+
+The extension does not operate any servers and does not send pasted content or detected secrets to any third party.
+
+Local Storage
+
+PromptGod may store the following information locally using Chrome's storage API:
+
+User-created custom detection rules
+Vault history of sanitized secrets (stored only on your device)
+Extension settings
+
+This information never leaves your device unless you explicitly export it.
+
+Permissions
+
+PromptGod requests only the permissions necessary to perform its functionality:
+
+Storage — Save extension settings, custom rules, and the local Vault.
+Active Tab — Operate on the currently active supported AI website.
+Scripting — Sanitize pasted content and provide extension functionality.
+Clipboard Read — Read clipboard contents only during user-initiated paste events.
+Host Permissions — Run on supported AI chat websites.
+Third Parties
+
+PromptGod does not use analytics, advertising, tracking technologies, or remote code.
+
+No user information is sold or shared with third parties.
+
+Security
+
+All secret detection and masking occur locally in the browser before the content reaches the AI website.
+
+Changes
+
+This Privacy Policy may be updated to reflect improvements to the extension.
+
+Contact
+
+GitHub:
+https://github.com/Skygazer1111/PromptGod
+
+
+
+
+
+← Back to PromptGod
+Terms of Service
+Last updated: July 4, 2026
+
+1. Acceptance of Terms
+By installing and using the PromptGod Chrome Extension ("the Extension"), you agree to these Terms of Service. If you do not agree, please uninstall the Extension.
+
+2. Description of Service
+PromptGod is a browser extension that automatically detects and masks sensitive data patterns (such as API keys, passwords, and tokens) when you paste or type text into supported AI chatbot websites. All processing occurs locally within your browser.
+
+3. Use at Your Own Risk
+The Extension uses pattern-based detection (regular expressions) to identify sensitive data. While we strive for comprehensive coverage, no automated tool can guarantee 100% detection of all sensitive information. You are responsible for reviewing the text you share with third-party services.
+
+4. No Warranty
+The Extension is provided "as is" without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the Extension will be error-free or uninterrupted.
+
+5. Limitation of Liability
+In no event shall the developers of PromptGod be liable for any direct, indirect, incidental, special, or consequential damages arising out of the use or inability to use the Extension, including but not limited to data leaks that occur despite the Extension's operation.
+
+6. Data Handling
+The Extension stores masked data entries locally in your browser using chrome.storage.local. This data never leaves your device and is not transmitted to any external server. You may clear all stored data at any time through the Extension's popup interface.
+
+7. Third-Party Websites
+The Extension operates on third-party websites (such as ChatGPT, Gemini, Copilot, etc.). We are not affiliated with these services and are not responsible for their data handling practices, terms, or privacy policies.
+
+8. Modifications
+We reserve the right to modify these Terms at any time. Continued use of the Extension following any changes constitutes acceptance of the updated Terms.
+
+9. Open Source
+PromptGod is open-source software distributed under the MIT License. You may view, modify, and distribute the source code in accordance with the license terms.
+
+
+
+add a copyright as well in the footer of the website
