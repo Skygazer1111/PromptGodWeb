@@ -884,6 +884,12 @@ html[data-theme="light"] .theme-toggle__thumb {
   color: var(--text-secondary);
 }
 
+.footer__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .footer__copy {
   width: 100%;
   text-align: center;
